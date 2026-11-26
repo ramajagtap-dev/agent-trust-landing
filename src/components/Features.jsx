@@ -1,27 +1,27 @@
 import React from 'react';
 import { Shield, CheckCircle, XCircle } from 'lucide-react';
 
-const EVALUATED_METRICS = [
-  { label: 'Package Age', score: '92/100', width: '92%' },
-  { label: 'Maintainer Reputation', score: '84/100', width: '84%' },
-  { label: 'Typosquatting Risk', score: '98/100 (Safe)', width: '98%' },
+const EVALUATED_SIGNALS = [
+  { label: 'Version & Package Age', status: 'Low Risk (0.020)', width: '15%' },
+  { label: 'Hallucination Corpus & Similarity', status: 'Verified (0.000)', width: '10%' },
+  { label: 'Lifecycle Install Scripts & OSV', status: 'Clean (0.000)', width: '10%' },
 ];
 
 const COMPARISON_ROWS = [
   {
-    dimension: 'Execution Interception Boundary',
-    staticScanners: 'Post-generation / CI-CD pipeline scan',
-    agentTrust: 'Real-time pre-install terminal intercept',
+    dimension: 'Pre-Install Interception Gate',
+    staticScanners: 'Post-install or CI/CD scan after package enters repo',
+    agentTrust: 'Sits before npm install; blocks or prompts before execution',
   },
   {
-    dimension: 'Closed-Loop Agent Feedback',
-    staticScanners: 'Static alert report for human review',
-    agentTrust: 'Feeds interception context back to agent to trigger safe recovery',
+    dimension: 'Explainability & Risk Scoring',
+    staticScanners: 'Opaque severity alerts without separate evidence confidence',
+    agentTrust: 'Deterministic risk + confidence breakdown & JSONL audit log',
   },
   {
-    dimension: 'Agent Recovery Benchmarking',
-    staticScanners: 'Not measured',
-    agentTrust: 'Quantifies agent hallucination & recovery rates in sandbox',
+    dimension: 'Blind-Test Validation (npm)',
+    staticScanners: 'Not reported for AI coding hallucinated/malicious npm installs',
+    agentTrust: '99.67% accuracy & 100% precision on 1,840 frozen blind-test packages',
   },
 ];
 
@@ -48,72 +48,72 @@ export default function Features({ isDarkMode = true }) {
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">
           <span className="text-xs font-semibold uppercase tracking-wider text-emerald-400 bg-emerald-500/10 px-3 py-1 rounded-full border border-emerald-500/20">
-            Core Engine & Comparison
+            Trust Engine & Position
           </span>
           <h2 className={`text-3xl font-extrabold sm:text-4xl mt-3 ${theme.textTitle}`}>
-            Multi-Signal Trust Engine & Sandbox
+            Explainable npm Risk Engine & Sandbox
           </h2>
           <p className={`mt-4 ${theme.textSub}`}>
-            Pre-execution dependency evaluation framework paired with containerized execution boundary.
+            Deterministic pre-install risk and confidence evaluation paired with optional Docker sandboxing and human review on warnings.
           </p>
         </div>
 
-        {/* Central Trust Score Panel */}
+        {/* Central Trust Signal Panel */}
         <div className={`mb-16 p-6 sm:p-8 rounded-2xl border shadow-2xl ${theme.cardBg}`}>
           <div className="flex flex-col lg:flex-row items-center justify-between gap-8">
             <div className="space-y-4 max-w-xl">
               <div className="inline-flex items-center space-x-2 text-emerald-400 text-sm font-medium">
                 <Shield className="w-5 h-5" />
-                <span>Multi-Signal Trust Scoring Engine</span>
+                <span>Deterministic Risk & Confidence Engine</span>
               </div>
               <h3 className={`text-2xl font-bold ${theme.textTitle}`}>
-                Evaluates packages before terminal execution
+                Evaluates npm packages before installation runs
               </h3>
               <p className={`text-sm leading-relaxed ${theme.textSub}`}>
-                Combines package age, maintainer reputation, typosquatting vectors, CVE history, and download activity signals to calculate a deterministic Trust Score before package installation.
+                Combines package existence, OSV advisories, hallucination-corpus and name-similarity checks, lifecycle install scripts, version age, and provenance signals—computing confidence separately from risk.
               </p>
             </div>
 
-            {/* Score Display Card */}
+            {/* Sample Evaluation Card */}
             <div className={`w-full lg:w-80 p-5 rounded-xl border space-y-3 ${theme.scoreCardBg}`}>
               <div className="flex justify-between text-xs font-mono text-gray-400">
-                <span>EVALUATED PACKAGE</span>
-                <span className="text-emerald-400 font-bold">PASSED</span>
+                <span>SAMPLE CHECK</span>
+                <span className="text-emerald-400 font-bold">ALLOW</span>
               </div>
               <div className={`text-sm font-mono font-bold ${theme.textTitle}`}>
-                express-validator
+                react
               </div>
               
-              {/* Progress bars */}
+              {/* Signal bars */}
               <div className="space-y-2 pt-2 text-xs">
-                {EVALUATED_METRICS.map((metric) => (
-                  <div key={metric.label}>
+                {EVALUATED_SIGNALS.map((signal) => (
+                  <div key={signal.label}>
                     <div className="flex justify-between text-gray-400 mb-1">
-                      <span>{metric.label}</span>
-                      <span>{metric.score}</span>
+                      <span>{signal.label}</span>
+                      <span>{signal.status}</span>
                     </div>
                     <div className="w-full bg-gray-800 rounded-full h-1.5">
                       <div
                         className="bg-emerald-400 h-1.5 rounded-full"
-                        style={{ width: metric.width }}
+                        style={{ width: signal.width }}
                       />
                     </div>
                   </div>
                 ))}
               </div>
 
-              <div className="pt-3 border-t border-gray-800 flex justify-between items-center text-sm">
-                <span className="text-gray-400">Final Trust Score</span>
-                <span className="font-mono font-bold text-emerald-400 text-base">91 / 100</span>
+              <div className="pt-3 border-t border-gray-800 flex justify-between items-center text-xs font-mono">
+                <span className="text-gray-400">risk=0.020 · conf=0.970</span>
+                <span className="font-bold text-emerald-400 text-sm">ALLOW</span>
               </div>
             </div>
           </div>
         </div>
 
-        {/* Why AgentTrust? Comparison Matrix */}
+        {/* Why AgentTrust / PACT? Comparison Matrix */}
         <div className="mt-16">
           <h3 className={`text-2xl font-bold text-center mb-8 ${theme.textTitle}`}>
-            Why AgentTrust? Research Position
+            Why PACT / AgentTrust? Research Position
           </h3>
           <div className="overflow-x-auto">
             <table className={`w-full text-left text-sm rounded-xl border ${theme.tableBg}`}>
@@ -121,20 +121,24 @@ export default function Features({ isDarkMode = true }) {
                 <tr>
                   <th scope="col" className="p-4">Capability Dimension</th>
                   <th scope="col" className="p-4">Static Scanners (e.g. Snyk, Socket)</th>
-                  <th scope="col" className="p-4 text-emerald-400 font-bold">AgentTrust Framework</th>
+                  <th scope="col" className="p-4 text-emerald-400 font-bold">PACT / AgentTrust Layer</th>
                 </tr>
               </thead>
               <tbody className={`divide-y text-xs sm:text-sm ${theme.tableDivide}`}>
                 {COMPARISON_ROWS.map((row) => (
                   <tr key={row.dimension}>
                     <td className={`p-4 font-semibold ${theme.textTitle}`}>{row.dimension}</td>
-                    <td className="p-4 text-gray-400 flex items-center gap-2">
-                      <XCircle className="w-4 h-4 text-rose-500 shrink-0" />
-                      <span>{row.staticScanners}</span>
+                    <td className="p-4 text-gray-400">
+                      <div className="flex items-center gap-2">
+                        <XCircle className="w-4 h-4 text-rose-500 shrink-0" />
+                        <span>{row.staticScanners}</span>
+                      </div>
                     </td>
-                    <td className="p-4 text-emerald-400 flex items-center gap-2 font-medium">
-                      <CheckCircle className="w-4 h-4 text-emerald-400 shrink-0" />
-                      <span>{row.agentTrust}</span>
+                    <td className="p-4 text-emerald-400 font-medium">
+                      <div className="flex items-center gap-2">
+                        <CheckCircle className="w-4 h-4 text-emerald-400 shrink-0" />
+                        <span>{row.agentTrust}</span>
+                      </div>
                     </td>
                   </tr>
                 ))}

@@ -5,22 +5,22 @@ const ARCHITECTURE_STEPS = [
   {
     icon: Bot,
     title: '1. Command Capture',
-    desc: 'Docker sandbox/wrapper captures npm & pip commands issued by the AI Agent.',
+    desc: 'CLI entrypoint and wrapper intercept npm install and check commands from a developer or AI coding agent.',
   },
   {
     icon: Shield,
     title: '2. Signal Verification',
-    desc: 'Trust Engine cross-checks age, download trends, typosquatting risk, & maintainer signals.',
+    desc: 'Verifies npm package existence, checks OSV advisories, and evaluates age, name similarity, and install scripts.',
   },
   {
     icon: Cpu,
     title: '3. Decision Enforcer',
-    desc: 'Triggers ALLOW, WARN, or BLOCK before dependencies touch your environment.',
+    desc: 'Computes risk and confidence to return ALLOW, WARN, BLOCK, or UNKNOWN before any install runs.',
   },
   {
     icon: Sliders,
-    title: '4. Closed-Loop Evaluation',
-    desc: 'Measures agent recovery behavior and safe package re-selection upon interception.',
+    title: '4. Decision & Audit Log',
+    desc: 'Runs npm install on ALLOW, prompts on WARN, blocks on BLOCK, and appends explainable JSONL audit logs.',
   },
 ];
 
@@ -37,7 +37,7 @@ export default function HowItWorks() {
           How The Pre-Install Trust Gateway Operates
         </p>
         <p className="text-gray-400 max-w-2xl mx-auto text-sm">
-          Seamless security interception operating between autonomous coding agents and external package registries.
+          Deterministic pre-install security gate operating between a developer or AI coding agent and the npm registry.
         </p>
       </div>
 
