@@ -83,18 +83,17 @@ export default function InteractiveDemo({ isDarkMode = true }) {
   return (
     <div className={`py-16 sm:py-20 border-t transition-colors duration-300 ${theme.wrapperBg}`}>
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
-        
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-10">
           <span className="text-xs font-semibold uppercase tracking-wider text-emerald-400 bg-emerald-500/10 px-3.5 py-1 rounded-full border border-emerald-500/20 inline-flex items-center gap-1.5">
             <Info className="w-3.5 h-3.5" />
             Pre-Install Decision Gate Demo
           </span>
-          
+
           <h2 className={`text-2xl sm:text-3xl font-extrabold mt-3 ${theme.titleText}`}>
-            Explainable npm Risk & Policy Simulation
+            Explainable npm Risk &amp; Policy Simulation
           </h2>
-          
+
           <p className={`text-xs sm:text-sm mt-2 ${theme.subText}`}>
             Inspect how PACT evaluates weighted risk signals and confidence separately before forwarding any command to npm install.
           </p>
@@ -102,7 +101,6 @@ export default function InteractiveDemo({ isDarkMode = true }) {
 
         {/* Playground Container */}
         <div className={`p-6 sm:p-8 rounded-2xl border shadow-2xl ${theme.cardBg}`}>
-          
           {/* 1. Registry Header */}
           <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-gray-800/80">
             <div className="flex items-center gap-2">
@@ -121,8 +119,9 @@ export default function InteractiveDemo({ isDarkMode = true }) {
           {/* 2. Package / Scenario Selector */}
           <div className="my-6 flex flex-wrap items-center gap-3">
             <span className="text-xs font-mono text-gray-400 uppercase">Select Scenario:</span>
-            
+
             <button
+              type="button"
               onClick={() => setPackageType('safe')}
               className={`px-3 py-1.5 rounded-lg text-xs font-mono flex items-center gap-2 transition-all ${
                 packageType === 'safe'
@@ -135,6 +134,7 @@ export default function InteractiveDemo({ isDarkMode = true }) {
             </button>
 
             <button
+              type="button"
               onClick={() => setPackageType('warn')}
               className={`px-3 py-1.5 rounded-lg text-xs font-mono flex items-center gap-2 transition-all ${
                 packageType === 'warn'
@@ -147,6 +147,7 @@ export default function InteractiveDemo({ isDarkMode = true }) {
             </button>
 
             <button
+              type="button"
               onClick={() => setPackageType('suspicious')}
               className={`px-3 py-1.5 rounded-lg text-xs font-mono flex items-center gap-2 transition-all ${
                 packageType === 'suspicious'
@@ -161,7 +162,6 @@ export default function InteractiveDemo({ isDarkMode = true }) {
 
           {/* 3. Terminal Log & Risk/Confidence Output Grid */}
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            
             {/* Terminal Window */}
             <div className="lg:col-span-2 bg-[#070A11] border border-slate-800 rounded-xl p-4 font-mono text-xs space-y-3 shadow-inner">
               <div className="flex items-center justify-between text-gray-500 pb-2 border-b border-gray-800/80">
@@ -180,11 +180,21 @@ export default function InteractiveDemo({ isDarkMode = true }) {
               </div>
 
               <div className="text-gray-400 space-y-1 pl-3 border-l border-gray-800 text-[11px]">
-                <p className="text-cyan-400/90 font-semibold">Weighted feature contributions & policy check:</p>
-                <p>• version_age_risk: <span className="text-gray-200">{currentData.details.versionAge}</span></p>
-                <p>• hallucination_corpus_risk: <span className="text-gray-200">{currentData.details.hallucinationCorpus}</span></p>
-                <p>• lifecycle_script_risk: <span className="text-gray-200">{currentData.details.lifecycleScript}</span></p>
-                <p>• Policy Rule: <span className="text-gray-200">{currentData.details.policyCheck}</span></p>
+                <p className="text-cyan-400/90 font-semibold">Weighted feature contributions &amp; policy check:</p>
+                <p>
+                  • version_age_risk: <span className="text-gray-200">{currentData.details.versionAge}</span>
+                </p>
+                <p>
+                  • hallucination_corpus_risk:{' '}
+                  <span className="text-gray-200">{currentData.details.hallucinationCorpus}</span>
+                </p>
+                <p>
+                  • lifecycle_script_risk:{' '}
+                  <span className="text-gray-200">{currentData.details.lifecycleScript}</span>
+                </p>
+                <p>
+                  • Policy Rule: <span className="text-gray-200">{currentData.details.policyCheck}</span>
+                </p>
               </div>
 
               <div
@@ -202,7 +212,6 @@ export default function InteractiveDemo({ isDarkMode = true }) {
 
             {/* Risk Score & Action Panel */}
             <div className="space-y-4 flex flex-col justify-between">
-              
               {/* Risk & Confidence Box */}
               <div className="bg-[#070A11] border border-slate-800 rounded-xl p-4 text-center">
                 <span className="text-[10px] font-mono text-gray-400 tracking-wider uppercase">
@@ -265,11 +274,8 @@ export default function InteractiveDemo({ isDarkMode = true }) {
                   {currentData.strategyDesc}
                 </p>
               </div>
-
             </div>
-
           </div>
-
         </div>
       </div>
     </div>
