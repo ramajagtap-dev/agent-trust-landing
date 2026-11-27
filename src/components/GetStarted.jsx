@@ -41,13 +41,13 @@ export default function GetStarted({ isDarkMode = true }) {
   return (
     <section
       id="get-started"
-      className={`pt-16 border-t transition-colors duration-300 ${
+      className={`py-16 border-t transition-colors duration-300 ${
         isDarkMode
           ? 'bg-[#070B14] border-slate-800/80 text-white'
           : 'bg-slate-50 border-slate-200 text-slate-900'
       }`}
     >
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 pb-16">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6">
         <div className="text-center max-w-2xl mx-auto mb-10">
           <span className="text-[11px] font-mono uppercase tracking-wider text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-3 py-1 rounded-full">
             Get Started
@@ -160,19 +160,6 @@ export default function GetStarted({ isDarkMode = true }) {
           </div>
         </div>
       </div>
-
-      {/* Footer */}
-      <footer className="border-t border-slate-800/80 py-6 px-4 sm:px-6">
-        <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-400">
-          <div className="flex items-center gap-2 font-semibold text-white">
-            <span className="w-2.5 h-2.5 rounded-sm bg-emerald-400 inline-block" />
-            <span>AgentTrust.ai</span>
-          </div>
-          <p className="text-center sm:text-right">
-            © 2026 AgentTrust.ai — Practical Security Framework &amp; Benchmarking Engine for AI-Driven Development.
-          </p>
-        </div>
-      </footer>
     </section>
   );
 }
